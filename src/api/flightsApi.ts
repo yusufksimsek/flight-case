@@ -20,3 +20,13 @@ export function fetchFlights(query: FlightListQuery, signal?: AbortSignal): Prom
 export function fetchFlightDetail(id: string, signal?: AbortSignal): Promise<FlightDetailResponse> {
   return getJson<FlightDetailResponse>(`/flights/${encodeURIComponent(id)}`, signal);
 }
+
+/** The service accepts at most 50 ids per request. */
+const MAX_IDS_PER_REQUEST = 50;
+
+/** Fetches the given flights in one request. Unknown ids are skipped by the service. */
+export function fetchFlightsByIds(ids: string[], signal?: AbortSignal): Promise<FlightListResponse> {
+  // The service pages this result too (default 8), so ask for the largest page to get every id back.
+  const query = `ids=${ids.map(encodeURIComponent).join(',')}&limit=${MAX_IDS_PER_REQUEST}`;
+  return getJson<FlightListResponse>(`/flights?${query}`, signal);
+}

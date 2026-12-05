@@ -3,7 +3,7 @@ import { useCallback } from 'react';
 import { ActivityIndicator, FlatList, StyleSheet, Text, View } from 'react-native';
 
 import { FlightCard } from '../components/FlightCard';
-import { ListControls } from '../components/ListControls';
+import { DirectOnlyCheckbox, SortControl } from '../components/ListControls';
 import { ActionButton, LoadingView, MessageView } from '../components/StateViews';
 import { colors, spacing } from '../components/theme';
 import { useFlightList } from '../features/flightList/useFlightList';
@@ -72,17 +72,15 @@ export function FlightListScreen() {
   return (
     <View style={styles.screen}>
       <View style={styles.header}>
-        <ListControls
-          sort={query.sort}
-          onlyDirect={query.onlyDirect}
-          onSortChange={setSort}
-          onOnlyDirectChange={setOnlyDirect}
-        />
-        <Text style={styles.total} accessibilityLiveRegion="polite">
-          {view.kind === 'initialLoading' || view.kind === 'initialError' || total === null
-            ? ' '
-            : `${total} uçuş bulundu`}
-        </Text>
+        <SortControl sort={query.sort} onChange={setSort} />
+        <View style={styles.summaryRow}>
+          <Text style={styles.total} accessibilityLiveRegion="polite">
+            {view.kind === 'initialLoading' || view.kind === 'initialError' || total === null
+              ? ' '
+              : `${total} uçuş bulundu`}
+          </Text>
+          <DirectOnlyCheckbox value={query.onlyDirect} onChange={setOnlyDirect} />
+        </View>
       </View>
       {renderContent()}
     </View>
@@ -100,6 +98,7 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
     backgroundColor: colors.background,
   },
+  summaryRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   total: { fontSize: 14, color: colors.muted },
   listContent: { paddingHorizontal: spacing.lg, paddingTop: spacing.xs, paddingBottom: spacing.lg },
   footer: { paddingVertical: spacing.xl, alignItems: 'center', gap: spacing.sm },

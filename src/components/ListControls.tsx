@@ -1,78 +1,83 @@
+import { Ionicons } from '@react-native-vector-icons/ionicons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { FlightSort } from '../api/types';
 import { colors, spacing } from './theme';
-
-type Props = {
-  sort: FlightSort;
-  onlyDirect: boolean;
-  onSortChange: (sort: FlightSort) => void;
-  onOnlyDirectChange: (value: boolean) => void;
-};
 
 const SORT_OPTIONS: { value: FlightSort; label: string }[] = [
   { value: 'price', label: 'En düşük fiyat' },
   { value: 'duration', label: 'En kısa süre' },
 ];
 
-/** Selection is shown with a ✓ as well as color, and exposed via accessibilityState. */
-export function ListControls({ sort, onlyDirect, onSortChange, onOnlyDirectChange }: Props) {
+type SortControlProps = { sort: FlightSort; onChange: (sort: FlightSort) => void };
+
+/**
+ * Sort as a segmented control: two halves of one box, one always filled.
+ * The shape says "exactly one is chosen", because the service always sorts.
+ */
+export function SortControl({ sort, onChange }: SortControlProps) {
   return (
-    <View style={styles.container}>
-      <Chip
-        label="Yalnızca direkt"
-        selected={onlyDirect}
-        role="checkbox"
-        onPress={() => onOnlyDirectChange(!onlyDirect)}
-      />
-      <View style={styles.sortGroup} accessibilityRole="radiogroup" accessibilityLabel="Sıralama">
-        {SORT_OPTIONS.map((option) => (
-          <Chip
+    <View style={styles.track} accessibilityRole="radiogroup" accessibilityLabel="Sıralama">
+      {SORT_OPTIONS.map((option) => {
+        const selected = sort === option.value;
+        return (
+          <Pressable
             key={option.value}
-            label={option.label}
-            selected={sort === option.value}
-            role="radio"
-            onPress={() => onSortChange(option.value)}
-          />
-        ))}
-      </View>
+            onPress={() => onChange(option.value)}
+            accessibilityRole="radio"
+            accessibilityLabel={option.label}
+            accessibilityState={{ checked: selected }}
+            style={({ pressed }) => [styles.segment, selected && styles.segmentSelected, pressed && styles.pressed]}
+          >
+            <Text style={[styles.segmentText, selected && styles.segmentTextSelected]}>{option.label}</Text>
+          </Pressable>
+        );
+      })}
     </View>
   );
 }
 
-type ChipProps = { label: string; selected: boolean; role: 'checkbox' | 'radio'; onPress: () => void };
+type DirectOnlyCheckboxProps = { value: boolean; onChange: (value: boolean) => void };
 
-function Chip({ label, selected, role, onPress }: ChipProps) {
+/** The direct-only filter as a checkbox: it can simply be on or off. */
+export function DirectOnlyCheckbox({ value, onChange }: DirectOnlyCheckboxProps) {
   return (
     <Pressable
-      onPress={onPress}
-      accessibilityRole={role}
-      accessibilityLabel={label}
-      accessibilityState={{ checked: selected }}
-      style={({ pressed }) => [styles.chip, selected && styles.chipSelected, pressed && styles.pressed]}
+      onPress={() => onChange(!value)}
+      accessibilityRole="checkbox"
+      accessibilityLabel="Yalnızca direkt"
+      accessibilityState={{ checked: value }}
+      hitSlop={spacing.sm}
+      style={({ pressed }) => [styles.checkbox, pressed && styles.pressed]}
     >
-      <Text style={[styles.chipText, selected && styles.chipTextSelected]}>
-        {selected ? '✓ ' : ''}
-        {label}
-      </Text>
+      <Ionicons
+        name={value ? 'checkbox' : 'square-outline'}
+        size={16}
+        color={value ? colors.primary : colors.muted}
+      />
+      <Text style={styles.checkboxText}>Yalnızca direkt</Text>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
-  sortGroup: { flexDirection: 'row', gap: spacing.sm },
-  chip: {
-    minHeight: 36,
-    justifyContent: 'center',
-    paddingHorizontal: spacing.md,
-    borderRadius: 18,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
+  track: {
+    flexDirection: 'row',
+    padding: 2,
+    borderRadius: 10,
+    backgroundColor: colors.border,
   },
-  chipSelected: { borderColor: colors.primary, backgroundColor: colors.primarySoft },
-  pressed: { opacity: 0.7 },
-  chipText: { fontSize: 14, color: colors.text },
-  chipTextSelected: { color: colors.primary, fontWeight: '600' },
+  segment: {
+    flex: 1,
+    minHeight: 36,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 8,
+  },
+  segmentSelected: { backgroundColor: colors.surface },
+  segmentText: { fontSize: 14, color: colors.muted },
+  segmentTextSelected: { color: colors.text, fontWeight: '600' },
+  checkbox: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
+  checkboxText: { fontSize: 13, color: colors.text },
+  pressed: { opacity: 0.6 },
 });

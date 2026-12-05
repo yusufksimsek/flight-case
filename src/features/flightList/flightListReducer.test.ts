@@ -1,23 +1,6 @@
-import type { FlightDto, FlightListMeta } from '../../api/types';
+import type { FlightListMeta } from '../../api/types';
+import { makeFlight as flight } from '../../testing/fixtures';
 import { createInitialState, flightListReducer, type FlightListState } from './flightListReducer';
-
-/** A minimal flight; only the id matters for these tests. */
-function flight(id: string): FlightDto {
-  return {
-    id,
-    flightNumber: id,
-    airline: 'Test Air',
-    origin: { code: 'IST', city: 'İstanbul', name: 'İstanbul Havalimanı' },
-    destination: { code: 'AYT', city: 'Antalya', name: 'Antalya Havalimanı' },
-    departureAt: '2026-10-15T08:00:00+03:00',
-    arrivalAt: '2026-10-15T09:20:00+03:00',
-    durationMinutes: 80,
-    stops: 0,
-    priceMinor: 100000,
-    currency: 'TRY',
-    baggageKg: 20,
-  };
-}
 
 function meta(page: number, hasMore: boolean): FlightListMeta {
   return { page, limit: 2, total: 6, totalPages: 3, hasMore, sort: 'price', onlyDirect: false };

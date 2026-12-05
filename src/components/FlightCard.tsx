@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { FlightDto } from '../api/types';
 import { dayDifference, formatDuration, formatPrice, formatStops, formatTime } from '../domain/format';
+import { FavoriteButton } from './FavoriteButton';
 import { colors, spacing } from './theme';
 
 type Props = { flight: FlightDto; onPress: (id: string) => void };
@@ -16,51 +17,55 @@ export const FlightCard = memo(function FlightCard({ flight, onPress }: Props) {
   const price = formatPrice(flight.priceMinor);
 
   return (
-    <Pressable
-      onPress={() => onPress(flight.id)}
-      style={({ pressed }) => [styles.card, pressed && styles.pressed]}
-      accessibilityRole="button"
-      accessibilityHint="Uçuş detayını açar"
-      accessibilityLabel={`${flight.airline} ${flight.flightNumber}, ${flight.origin.code} ${departure} kalkış, ${flight.destination.code} ${arrival} varış${nextDay > 0 ? ', ertesi gün' : ''}, ${duration}, ${stops}, ${price}`}
-    >
-      <View style={styles.row}>
-        <Text style={styles.airline}>{flight.airline}</Text>
-        <Text style={styles.flightNumber}>{flight.flightNumber}</Text>
-      </View>
+    <View style={styles.card}>
+      <Pressable
+        onPress={() => onPress(flight.id)}
+        style={({ pressed }) => [styles.content, pressed && styles.pressed]}
+        accessibilityRole="button"
+        accessibilityHint="Uçuş detayını açar"
+        accessibilityLabel={`${flight.airline} ${flight.flightNumber}, ${flight.origin.code} ${departure} kalkış, ${flight.destination.code} ${arrival} varış${nextDay > 0 ? ', ertesi gün' : ''}, ${duration}, ${stops}, ${price}`}
+      >
+        <View style={styles.row}>
+          <Text style={styles.airline}>{flight.airline}</Text>
+          <Text style={styles.flightNumber}>{flight.flightNumber}</Text>
+        </View>
 
-      <View style={styles.times}>
-        <View>
-          <Text style={styles.time}>{departure}</Text>
-          <Text style={styles.code}>{flight.origin.code}</Text>
+        <View style={styles.times}>
+          <View>
+            <Text style={styles.time}>{departure}</Text>
+            <Text style={styles.code}>{flight.origin.code}</Text>
+          </View>
+          <View style={styles.middle}>
+            <Text style={styles.meta}>{duration}</Text>
+            <View style={styles.line} />
+            <Text style={[styles.meta, flight.stops === 0 && styles.direct]}>{stops}</Text>
+          </View>
+          <View style={styles.alignEnd}>
+            <Text style={styles.time}>
+              {arrival}
+              {nextDay > 0 ? <Text style={styles.nextDay}> +{nextDay}</Text> : null}
+            </Text>
+            <Text style={styles.code}>{flight.destination.code}</Text>
+          </View>
         </View>
-        <View style={styles.middle}>
-          <Text style={styles.meta}>{duration}</Text>
-          <View style={styles.line} />
-          <Text style={[styles.meta, flight.stops === 0 && styles.direct]}>{stops}</Text>
-        </View>
-        <View style={styles.alignEnd}>
-          <Text style={styles.time}>
-            {arrival}
-            {nextDay > 0 ? <Text style={styles.nextDay}> +{nextDay}</Text> : null}
-          </Text>
-          <Text style={styles.code}>{flight.destination.code}</Text>
-        </View>
-      </View>
 
-      <Text style={styles.price}>{price}</Text>
-    </Pressable>
+        <Text style={styles.price}>{price}</Text>
+      </Pressable>
+      <FavoriteButton flightId={flight.id} />
+    </View>
   );
 });
 
 const styles = StyleSheet.create({
   card: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
     backgroundColor: colors.surface,
     borderRadius: 12,
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: colors.border,
-    padding: spacing.lg,
-    gap: spacing.md,
   },
+  content: { flex: 1, padding: spacing.lg, paddingRight: 0, gap: spacing.md },
   pressed: { opacity: 0.7 },
   row: { flexDirection: 'row', justifyContent: 'space-between' },
   airline: { fontSize: 15, fontWeight: '600', color: colors.text },

@@ -2,6 +2,7 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type { Airport, FlightDto } from '../api/types';
+import { FavoriteButton } from '../components/FavoriteButton';
 import { LoadingView, MessageView } from '../components/StateViews';
 import { colors, spacing } from '../components/theme';
 import { useHeaderOverlapInset } from '../components/useHeaderOverlapInset';
@@ -41,12 +42,15 @@ function FlightDetails({ flight }: { flight: FlightDto }) {
 
   return (
     <ScrollView contentContainerStyle={[styles.content, { paddingBottom: spacing.xl + insets.bottom }]}>
-      <View style={styles.card}>
-        <View style={styles.row}>
-          <Text style={styles.airline}>{flight.airline}</Text>
-          <Text style={styles.flightNumber}>{flight.flightNumber}</Text>
+      <View style={[styles.card, styles.summary]}>
+        <View style={styles.summaryInfo}>
+          <View style={styles.row}>
+            <Text style={styles.airline}>{flight.airline}</Text>
+            <Text style={styles.flightNumber}>{flight.flightNumber}</Text>
+          </View>
+          <Text style={styles.price}>{formatPrice(flight.priceMinor)}</Text>
         </View>
-        <Text style={styles.price}>{formatPrice(flight.priceMinor)}</Text>
+        <FavoriteButton flightId={flight.id} />
       </View>
 
       <View style={styles.card}>
@@ -108,6 +112,8 @@ const styles = StyleSheet.create({
     padding: spacing.lg,
     gap: spacing.sm,
   },
+  summary: { flexDirection: 'row', alignItems: 'center' },
+  summaryInfo: { flex: 1, gap: spacing.sm },
   row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
   airline: { fontSize: 18, fontWeight: '700', color: colors.text },
   flightNumber: { fontSize: 15, color: colors.muted },

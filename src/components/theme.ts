@@ -7,6 +7,7 @@ export const colors = {
   primary: '#2DC44D',
   primarySoft: '#E6EEFB',
   danger: '#B3261E',
+  favorite: '#E0245E',
 };
 
 export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24 };

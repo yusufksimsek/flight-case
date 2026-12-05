@@ -1,18 +1,16 @@
-import { useHeaderHeight } from 'expo-router/react-navigation';
-import { ActivityIndicator, FlatList, Platform, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, FlatList, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { FlightCard } from '../components/FlightCard';
 import { ListControls } from '../components/ListControls';
 import { ActionButton, LoadingView, MessageView } from '../components/StateViews';
 import { colors, spacing } from '../components/theme';
+import { useHeaderOverlapInset } from '../components/useHeaderOverlapInset';
 import { useFlightList } from '../features/flightList/useFlightList';
-
-const HEADER_OVERLAPS_CONTENT = Platform.OS === 'ios' && parseInt(String(Platform.Version), 10) >= 26;
 
 export function FlightListScreen() {
   const insets = useSafeAreaInsets();
-  const headerHeight = useHeaderHeight();
+  const headerInset = useHeaderOverlapInset();
   const { query, items, total, view, setSort, setOnlyDirect, loadMore, retry } = useFlightList();
 
   const renderContent = () => {
@@ -70,7 +68,7 @@ export function FlightListScreen() {
   };
 
   return (
-    <View style={[styles.screen, { paddingTop: HEADER_OVERLAPS_CONTENT ? headerHeight : 0 }]}>
+    <View style={[styles.screen, { paddingTop: headerInset }]}>
       <View style={styles.header}>
         <ListControls
           sort={query.sort}

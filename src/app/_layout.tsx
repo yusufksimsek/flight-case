@@ -10,6 +10,7 @@ export default function RootLayout() {
       <StatusBar style="dark" />
       <Stack screenOptions={{ headerBackTitle: 'Geri', headerTintColor: colors.primary }}>
         <Stack.Screen name="index" options={{ title: 'İstanbul → Antalya' }} />
+        <Stack.Screen name="flights/[id]" options={{ title: 'Uçuş detayı' }} />
       </Stack>
     </SafeAreaProvider>
   );

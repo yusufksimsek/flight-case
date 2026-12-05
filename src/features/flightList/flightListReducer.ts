@@ -68,7 +68,7 @@ export function flightListReducer(state: FlightListState, action: FlightListActi
   }
 }
 
-export type ListView = // Which state the screen shows.
+export type ListView = // which state the screen shows.
   | { kind: 'initialLoading' }
   | { kind: 'initialError'; message: string }
   | { kind: 'empty' }

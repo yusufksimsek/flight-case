@@ -1,5 +1,5 @@
 import { getJson } from './client';
-import type { FlightListQuery, FlightListResponse } from './types';
+import type { FlightDetailResponse, FlightListQuery, FlightListResponse } from './types';
 
 export const DEFAULT_PAGE_SIZE = 8;
 
@@ -15,4 +15,8 @@ export function buildFlightsQuery(query: FlightListQuery): string {
 
 export function fetchFlights(query: FlightListQuery, signal?: AbortSignal): Promise<FlightListResponse> {
   return getJson<FlightListResponse>(`/flights?${buildFlightsQuery(query)}`, signal);
+}
+
+export function fetchFlightDetail(id: string, signal?: AbortSignal): Promise<FlightDetailResponse> {
+  return getJson<FlightDetailResponse>(`/flights/${encodeURIComponent(id)}`, signal);
 }

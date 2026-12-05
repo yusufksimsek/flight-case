@@ -48,8 +48,7 @@ export function isAbortError(error: unknown): boolean {
   return error instanceof Error && error.name === 'AbortError';
 }
 
-/** User-facing error text to show on screen. */
-export function toUserMessage(error: unknown): string {
+export function toUserMessage(error: unknown): string { // error text to show on screen.
   if (error instanceof ApiError) {
     switch (error.code) {
       case 'NETWORK_ERROR':

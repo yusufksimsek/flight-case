@@ -46,3 +46,19 @@ export function formatPrice(priceMinor: number): string {
 export function formatStops(stops: number): string {
   return stops === 0 ? 'Direkt' : `${stops} aktarmalı`;
 }
+
+const MONTHS = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+const WEEKDAYS = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+
+/** "15 Ekim 2026 Perşembe" (Istanbul calendar day) */
+export function formatDate(iso: string): string {
+  const d = istanbulClock(iso);
+  return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()} ${WEEKDAYS[d.getUTCDay()]}`;
+}
+
+/** 0 and null mean different things: no baggage included vs. no information. */
+export function formatBaggage(baggageKg: number | null): string {
+  if (baggageKg === null) return 'Bagaj bilgisi yok';
+  if (baggageKg === 0) return 'Bagaj dahil değil';
+  return `${baggageKg} kg bagaj dahil`;
+}

@@ -10,7 +10,7 @@ export type FlightDto = {
   airline: string;
   origin: Airport;
   destination: Airport;
-  /** ISO 8601, +03:00 ofsetli. Gösterim Europe/Istanbul. */
+  /** ISO 8601, +03:00 ofset. Europe/Istanbul. */
   departureAt: string;
   /** ISO 8601, +03:00 ofsetli. Ertesi güne sarkabilir. */
   arrivalAt: string;

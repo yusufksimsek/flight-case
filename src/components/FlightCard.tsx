@@ -7,7 +7,6 @@ import { colors, spacing } from './theme';
 
 type Props = { flight: FlightDto };
 
-/** One flight in the list. Read-only for now: detail and favorites come later. */
 export const FlightCard = memo(function FlightCard({ flight }: Props) {
   const departure = formatTime(flight.departureAt);
   const arrival = formatTime(flight.arrivalAt);

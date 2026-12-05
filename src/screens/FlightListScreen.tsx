@@ -1,18 +1,14 @@
 import { router } from 'expo-router';
 import { useCallback } from 'react';
 import { ActivityIndicator, FlatList, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { FlightCard } from '../components/FlightCard';
 import { ListControls } from '../components/ListControls';
 import { ActionButton, LoadingView, MessageView } from '../components/StateViews';
 import { colors, spacing } from '../components/theme';
-import { useHeaderOverlapInset } from '../components/useHeaderOverlapInset';
 import { useFlightList } from '../features/flightList/useFlightList';
 
 export function FlightListScreen() {
-  const insets = useSafeAreaInsets();
-  const headerInset = useHeaderOverlapInset();
   const { query, items, total, view, setSort, setOnlyDirect, loadMore, retry } = useFlightList();
 
   const openDetail = useCallback((id: string) => {
@@ -53,7 +49,7 @@ export function FlightListScreen() {
             ItemSeparatorComponent={Separator}
             onEndReached={loadMore}
             onEndReachedThreshold={0.5}
-            contentContainerStyle={[styles.listContent, { paddingBottom: spacing.lg + insets.bottom }]}
+            contentContainerStyle={styles.listContent}
             ListFooterComponent={
               view.loadingMore ? (
                 <ActivityIndicator
@@ -74,7 +70,7 @@ export function FlightListScreen() {
   };
 
   return (
-    <View style={[styles.screen, { paddingTop: headerInset }]}>
+    <View style={styles.screen}>
       <View style={styles.header}>
         <ListControls
           sort={query.sort}
@@ -105,7 +101,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
   },
   total: { fontSize: 14, color: colors.muted },
-  listContent: { paddingHorizontal: spacing.lg, paddingTop: spacing.xs },
+  listContent: { paddingHorizontal: spacing.lg, paddingTop: spacing.xs, paddingBottom: spacing.lg },
   footer: { paddingVertical: spacing.xl, alignItems: 'center', gap: spacing.sm },
   footerError: { color: colors.danger, textAlign: 'center' },
 });

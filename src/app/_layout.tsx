@@ -9,7 +9,8 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <StatusBar style="dark" />
       <Stack screenOptions={{ headerBackTitle: 'Geri', headerTintColor: colors.primary }}>
-        <Stack.Screen name="index" options={{ title: 'İstanbul → Antalya' }} />
+        {/* The tabs draw their own headers; the detail opens on top of them, from either tab. */}
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="flights/[id]" options={{ title: 'Uçuş detayı' }} />
       </Stack>
     </SafeAreaProvider>

@@ -1,13 +1,13 @@
 import { memo } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { FlightDto } from '../api/types';
 import { dayDifference, formatDuration, formatPrice, formatStops, formatTime } from '../domain/format';
 import { colors, spacing } from './theme';
 
-type Props = { flight: FlightDto };
+type Props = { flight: FlightDto; onPress: (id: string) => void };
 
-export const FlightCard = memo(function FlightCard({ flight }: Props) {
+export const FlightCard = memo(function FlightCard({ flight, onPress }: Props) {
   const departure = formatTime(flight.departureAt);
   const arrival = formatTime(flight.arrivalAt);
   const nextDay = dayDifference(flight.departureAt, flight.arrivalAt);
@@ -16,9 +16,11 @@ export const FlightCard = memo(function FlightCard({ flight }: Props) {
   const price = formatPrice(flight.priceMinor);
 
   return (
-    <View
-      style={styles.card}
-      accessible
+    <Pressable
+      onPress={() => onPress(flight.id)}
+      style={({ pressed }) => [styles.card, pressed && styles.pressed]}
+      accessibilityRole="button"
+      accessibilityHint="Uçuş detayını açar"
       accessibilityLabel={`${flight.airline} ${flight.flightNumber}, ${flight.origin.code} ${departure} kalkış, ${flight.destination.code} ${arrival} varış${nextDay > 0 ? ', ertesi gün' : ''}, ${duration}, ${stops}, ${price}`}
     >
       <View style={styles.row}>
@@ -46,7 +48,7 @@ export const FlightCard = memo(function FlightCard({ flight }: Props) {
       </View>
 
       <Text style={styles.price}>{price}</Text>
-    </View>
+    </Pressable>
   );
 });
 
@@ -59,6 +61,7 @@ const styles = StyleSheet.create({
     padding: spacing.lg,
     gap: spacing.md,
   },
+  pressed: { opacity: 0.7 },
   row: { flexDirection: 'row', justifyContent: 'space-between' },
   airline: { fontSize: 15, fontWeight: '600', color: colors.text },
   flightNumber: { fontSize: 14, color: colors.muted },

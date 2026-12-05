@@ -1,3 +1,5 @@
+import { router } from 'expo-router';
+import { useCallback } from 'react';
 import { ActivityIndicator, FlatList, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -12,6 +14,10 @@ export function FlightListScreen() {
   const insets = useSafeAreaInsets();
   const headerInset = useHeaderOverlapInset();
   const { query, items, total, view, setSort, setOnlyDirect, loadMore, retry } = useFlightList();
+
+  const openDetail = useCallback((id: string) => {
+    router.push({ pathname: '/flights/[id]', params: { id } });
+  }, []);
 
   const renderContent = () => {
     switch (view.kind) {
@@ -43,7 +49,7 @@ export function FlightListScreen() {
           <FlatList
             data={items}
             keyExtractor={(f) => f.id}
-            renderItem={({ item }) => <FlightCard flight={item} />}
+            renderItem={({ item }) => <FlightCard flight={item} onPress={openDetail} />}
             ItemSeparatorComponent={Separator}
             onEndReached={loadMore}
             onEndReachedThreshold={0.5}
